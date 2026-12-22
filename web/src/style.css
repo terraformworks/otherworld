@@ -1,0 +1,48 @@
+@font-face{font-family:"Otherworld Serif";src:url(../../shared/OtherworldSerif-Regular.woff2) format("woff2");font-display:block}
+@font-face{font-family:"Otherworld Sans";font-weight:400;src:url(../../shared/OtherworldSans-Regular.woff2) format("woff2");font-display:block}
+@font-face{font-family:"Otherworld Sans";font-weight:500;src:url(../../shared/OtherworldSans-Medium.woff2) format("woff2")}
+@font-face{font-family:"Otherworld Sans";font-weight:600;src:url(../../shared/OtherworldSans-Semibold.woff2) format("woff2")}
+*{box-sizing:border-box}
+:root{--ink:#0C1721;--muted:#536475;--hair:#12233730;--air:#E5F2FC;--pad:clamp(24px,6.5vw,96px);--ease:cubic-bezier(.2,.75,.25,1)}
+body{margin:0;color:var(--ink);background:#fff;font:400 18px/1.5 "Otherworld Sans",system-ui,sans-serif;font-synthesis:none;letter-spacing:-.012em}
+h1,p,ul{margin:0;padding:0}ul{list-style:none}
+button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:2.5px solid #2076e0;outline-offset:4px;border-radius:6px}h1:focus{outline:0}
+svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.door{min-height:100svh;display:flex;flex-direction:column;position:relative;overflow:hidden;isolation:isolate}
+.door::before,.door::after{content:"";position:absolute;inset:0;z-index:-2}
+.door::before{background:linear-gradient(#fff 50%,var(--air))}
+.door::after{background:var(--air);opacity:0;transition:opacity 1.2s}
+[data-near="1"]::after{opacity:.22}[data-near="2"]::after{opacity:.44}[data-near="3"]::after{opacity:.66}
+header{display:flex;align-items:center;height:88px;padding:0 var(--pad);flex:none}
+.word{display:flex;align-items:center;gap:11px;font-weight:600;font-size:19px;letter-spacing:-.04em}.word img{width:30px}
+.back{width:44px;height:44px;display:grid;place-items:center;margin:0 4px 0 -14px}
+/* One wire runs off the edge of the page. The words sit above it, the choices hang below, and it never moves. */
+main{flex:1;display:flex;flex-direction:column;padding:0 var(--pad) 56px}
+.say{min-height:calc(50svh - 88px);display:flex;flex-direction:column;justify-content:flex-end;padding:16px 0 36px;animation:in .7s var(--ease) both}
+.pick{animation:in .7s .06s var(--ease) both}
+.wire{--w:700px;--perch:clamp(220px,23vw,400px);position:relative;height:0;margin-right:calc(-1*var(--pad));pointer-events:none}
+.wire svg{position:absolute;left:0;top:0;width:100%;height:calc(var(--w)*.0126);overflow:visible;clip-path:inset(-9px 0)}
+.wire path{stroke:var(--hair);stroke-linecap:butt;stroke-width:1px;vector-effect:non-scaling-stroke;transform:scaleY(.001)}
+/* the wire gives under the bird as it lands: same moments as in landing.webp */
+[data-landing] path{animation:give .92s 2.64s linear both}
+@keyframes give{0%{transform:scaleY(.001)}28%{transform:scaleY(1)}40%{transform:scaleY(.93)}58%{transform:scaleY(.45)}72%{transform:scaleY(.08)}86%{transform:scaleY(-.14)}100%{transform:scaleY(.001)}}
+/* the spot is where its feet grip: 69% across and 67.2% down the picture */
+.spot{position:absolute;top:0;right:var(--perch);width:0;height:0}
+.spot img{position:absolute;width:var(--w);max-width:none;left:calc(var(--w)*-.69);top:calc(var(--w)*-.4158);transform-origin:69% 67.2%}
+[data-face="left"] img{transform:scaleX(-1)}
+@keyframes in{from{opacity:0;transform:translateY(16px)}}
+h1{font:400 clamp(40px,4.9vw,60px)/1.08 "Otherworld Serif",Georgia,serif;letter-spacing:-.02em;max-width:min(620px,100%);text-wrap:balance}
+p{color:var(--muted);max-width:25em;margin-top:16px;text-wrap:pretty}
+.foot{font-size:15px;margin-top:18px}
+main ul{width:min(100%,560px)}
+li{border-bottom:1px solid var(--hair)}
+li button{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;text-align:left;padding:19px 0;font-weight:500;font-size:21px;letter-spacing:-.02em;transition:padding .3s var(--ease)}
+li small{display:block;font-size:16px;font-weight:400;color:var(--muted);letter-spacing:-.01em;margin-top:2px}
+li svg{transition:translate .3s var(--ease)}
+@media(hover:hover){li button:hover{padding-left:10px}li button:hover svg{translate:4px 0}.again:hover{border-color:var(--ink)}}
+.again{margin-top:32px;min-height:52px;padding:0 26px;border:1px solid #0c17214d;border-radius:30px;background:#fff;font-weight:500;font-size:17px}
+/* Narrower than this there is no room beside the words, so the wire goes above them. */
+@media(max-width:1080px){.wire{--w:600px;--perch:38vw;order:-1;margin-top:26svh}.say{min-height:0;margin-top:auto;padding:84px 0 32px}main ul{border-top:1px solid var(--hair)}}
+@media(max-width:760px){header{height:72px}/* thumb level: the taller the phone, the further the choices sit off the bottom */main{padding-bottom:calc(env(safe-area-inset-bottom) + max(28px,(100svh - 640px)*.45))}.wire{--w:clamp(330px,56svh,470px);margin-top:18svh}.say{padding:64px 0 28px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

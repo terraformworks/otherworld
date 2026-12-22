@@ -1,0 +1,34 @@
+{
+  "start": "who",
+  "back": "Back",
+  "again": "Start over",
+  "steps": {
+    "who": {
+      "title": "Who is Otherworld for?",
+      "choices": [
+        { "id": "personal", "title": "Personal", "note": "For you, or for you and your family", "next": "people" },
+        { "id": "organisation", "title": "An organisation", "note": "For a team or a company", "next": "organisation" }
+      ]
+    },
+    "people": {
+      "title": "Just you, or your family too?",
+      "choices": [
+        { "id": "own", "title": "My own", "note": "An intelligence that belongs to you*", "next": "own" },
+        { "id": "family", "title": "My family", "note": "One intelligence you all share", "next": "family" }
+      ],
+      "foot": "*You can add your family later on as well."
+    },
+    "family": {
+      "title": "Is your family already here?",
+      "body": "You can belong to one family.",
+      "choices": [
+        { "id": "join", "title": "Join a family", "note": "Someone you love has started one", "next": "join" },
+        { "id": "create", "title": "Create a family", "note": "You start it, then invite the others", "next": "create" }
+      ]
+    },
+    "own": { "title": "An intelligence of your own.", "body": "This is where you’ll meet it. We’re building that next." },
+    "join": { "title": "You’re joining a family.", "body": "This is where you’ll use your invitation. We’re building that next." },
+    "create": { "title": "You’re starting a family.", "body": "This is where you’ll name the intelligence you’ll share, and invite the others. We’re building that next." },
+    "organisation": { "title": "Organisations are coming soon.", "body": "They’ll have their own way in. Until then, Otherworld is for people and families." }
+  }
+}
