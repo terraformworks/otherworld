@@ -11,6 +11,7 @@ Otherworld is one app on iPhone, iPad, Mac, Android and the web. It is at the ve
 | `android/` | phones and tablets | Kotlin, Compose |
 | `web/` | the browser | React, Vite |
 | `tools/` | makes the bird's landing and the app icons | Python, Swift |
+| `design/` | the mark, typefaces, colours and painted objects, with a [gallery](design/README.md) | Python |
 
 ## Run it
 
