@@ -1,0 +1,22 @@
+@font-face {
+  font-family: "Otherworld Serif";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/OtherworldSerif-Regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Otherworld Serif Text";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/OtherworldSerifText-Regular.woff2") format("woff2");
+}
+.otherworld-display, .otherworld-wordmark {
+  font-family: "Otherworld Serif", serif;
+  font-weight: 400;
+  font-kerning: normal;
+  font-synthesis: none;
+  letter-spacing: normal;
+}
+.otherworld-wordmark { font-feature-settings: "ss01" 1; }

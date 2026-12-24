@@ -1,0 +1,8 @@
+{
+ "id":"OBJ-002","slug":"computer","name":"Smiling computer","family":"Instruments","date":"2026-12-22",
+ "alt":"An ivory desktop computer with curious green pixel eyes and a small red light.",
+ "story":"Two eyes, a smile and a little patience. Let it notice the bird a beat after we do. The visitor should be able to miss the joke.",
+ "material":"Warm ivory shell, smoked glass, mint phosphor and rubber feet.",
+ "appearance":"Collection 01",
+ "status":"Study","views":[["Portrait","smile"],["Turntable","turn"]],"frames":32
+}
